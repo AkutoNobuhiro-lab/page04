@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ビジネスメールの基本とマナー</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. CORE LAYOUT */
+* { box-sizing: border-box; }
+body {
+  background-color: #f1f5f9;
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans JP', 'Lato', sans-serif;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header Decor */
+.page-top-decor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853);
+  z-index: 1000;
+}
+
+.scroll-wrapper {
+  width: 95vw;
+  max-width: 1200px;
+  padding: 60px 0;
+}
+
+/* 2. SECTION STYLING (16:9 Fixed Ratio) */
+section {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  padding: 4% 6%;
+  margin-bottom: 60px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* 固定比率 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Background Decoration */
+section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853);
+}
+
+h1.slide-title {
+  font-family: 'Poppins', 'Noto Sans JP', sans-serif;
+  font-size: clamp(24px, 3.5vw, 42px);
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2% 0;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+h2 {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  color: #1e40af;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 3. GRID & CARDS */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  flex-grow: 1;
+  min-height: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.box-accent {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Scrollable areas */
+.scroll-area {
+  overflow-y: auto;
+  padding-right: 10px;
+  flex-grow: 1;
+}
+
+/* Custom Scrollbar */
+.scroll-area::-webkit-scrollbar { width: 6px; }
+.scroll-area::-webkit-scrollbar-track { background: transparent; }
+.scroll-area::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Steps */
+.step-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  background: #fff;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.step-num {
+  font-family: 'Poppins', sans-serif;
+  color: #4285F4;
+  font-size: 18px;
+  font-weight: 700;
+  width: 35px;
+  flex-shrink: 0;
+}
+
+.step-text { font-size: 16px; color: #334155; line-height: 1.4; }
+
+/* Addresses */
+.address-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.badge {
+  width: 60px;
+  height: 28px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.bg-to { background: #4285F4; }
+.bg-cc { background: #34A853; }
+.bg-bcc { background: #EA4335; }
+
+/* Notice Box */
+.important-notice {
+  background-color: #fff1f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  flex-shrink: 0;
+}
+
+.important-notice strong {
+  color: #b91c1c;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+/* 4. COMPARISON TABLE */
+.vs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.vs-table th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 2px solid #e2e8f0;
+  color: #64748b;
+  font-size: 13px;
+}
+.vs-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 15px;
+}
+
+/* 5. EMAIL PRACTICE BOX */
+.email-mockup {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: #1e293b;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="page-top-decor"></div>
+
+<div class="scroll-wrapper">
+    <!-- SECTION 1 (Slide 1 Content) -->
+    <section id="section1">
+      <h1 class="slide-title">1. メールの本質と「宛先」の鉄則</h1>
+      <div class="content-grid">
+        <div class="card">
+          <div class="box-accent" style="margin-bottom: 20px; flex-shrink: 0;">
+            <h2><i class="fa-solid fa-lightbulb"></i> メールの本質</h2>
+            <p style="margin:0; font-size: 16px; line-height: 1.5;">メールは<b>「公式な文書（記録）」</b>です。合意内容を証明する証拠となり、情報を資産化するためのツールです。</p>
+          </div>
+          
+          <h2><i class="fa-solid fa-list-check"></i> メール作成の基本ステップ</h2>
+          <div class="box-accent scroll-area">
+            <div class="step-item"><span class="step-num">01</span><span class="step-text"><b>件名：</b>【要旨】＋具体的な内容を記述</span></div>
+            <div class="step-item"><span class="step-num">02</span><span class="step-text"><b>宛名：</b>「会社・部署・役職・氏名＋様」を正確に</span></div>
+            <div class="step-item"><span class="step-num">03</span><span class="step-text"><b>挨拶：</b>「いつも大変お世話になっております。」</span></div>
+            <div class="step-item"><span class="step-num">04</span><span class="step-text"><b>名乗り：</b>「所属（大学名等）とフルネーム」を名乗る</span></div>
+            <div class="step-item"><span class="step-num">05</span><span class="step-text"><b>要旨：</b>「〜の件でご連絡しました」と結論を先に</span></div>
+            <div class="step-item"><span class="step-num">06</span><span class="step-text"><b>本文：</b>一文を短くし、適宜箇条書きを活用する</span></div>
+            <div class="step-item"><span class="step-num">07</span><span class="step-text"><b>結び：</b>「ご検討のほど、お願い申し上げます。」</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><i class="fa-solid fa-users"></i> 宛先 (To / Cc / Bcc) の使い分け</h2>
+          <div class="box-accent" style="flex-grow: 1; min-height: 0;">
+            <div class="address-item">
+              <div class="badge bg-to">To</div>
+              <p style="margin:0; font-size: 15px;"><b>宛先。</b>返信義務：あり，アドレス公開：全員に見える，主な用途：メインの送信相手</p>
+            </div>
+            <div class="address-item">
+              <div class="badge bg-cc">Cc</div>
+              <p style="margin:0; font-size: 15px;"><b>参考（情報共有）。</b>返信義務：基本なし，アドレス公開：全員に見える，主な用途：関係者への共有</p>
+            </div>
+            <div class="address-item">
+              <div class="badge bg-bcc">Bcc</div>
+              <p style="margin:0; font-size: 15px;"><b>	見えない共有。</b>返信義務：なし，アドレス公開：誰にも見えない，主な用途：一斉送信、非表示共有</p>
+            </div>
+
+            <div class="important-notice">
+              <strong>🚨 就職活動・実務での鉄則</strong>
+              <p style="margin: 0; font-size: 14px; line-height: 1.4;">基本的に返信時は必ず<b>「全員に返信」</b>を選択しましょう。Ccの関係者を外すと情報が共有されません。Ccを含めたメール返信が基本です。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 (Slide 2 Content) -->
+    <section id="section2">
+      <h1 class="slide-title">2. チャットツール（LINE等）との違い</h1>
+      <div class="content-grid">
+        <div class="card">
+          <div class="box-accent" style="margin-bottom: 20px; flex-shrink: 0;">
+            <h2><i class="fa-solid fa-scale-balanced"></i> ビジネスメールとの比較</h2>
+            <table class="vs-table">
+              <thead>
+                <tr><th>項目</th><th style="color: #34A853;">チャット (LINE)</th><th style="color: #4285F4;">ビジネスメール</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b>性質</b></td><td>会話・チャット</td><td>公式文書・手紙</td></tr>
+                <tr><td><b>表現</b></td><td>スタンプ・短文</td><td>正しい敬語・名乗り</td></tr>
+                <tr><td><b>マナー</b></td><td>即時性重視</td><td>形式・記録重視</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box-accent" style="background-color: #fffbeb; border-color: #fde68a; flex-shrink: 0;">
+            <h2 style="color: #92400e; margin-bottom: 10px;"><i class="fa-solid fa-circle-exclamation"></i> 敬意を伝えるポイント</h2>
+            <ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #92400e; line-height: 1.5;">
+              <li style="margin-bottom: 5px;"><b>「了解です」は厳禁</b>：必ず「承知いたしました」を使います。</li>
+              <li style="margin-bottom: 5px;"><b>相手の時間を尊重する</b>：候補日の提示や要点の整理は最大の気遣いです。</li>
+              <li><b>24時間以内の返信</b>：早い返信が信頼を築きます。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><i class="fa-solid fa-envelope-open-text"></i> メール文の一例：面談の依頼</h2>
+          <div class="email-mockup scroll-area">
+件名：【ご相談】ゼミ選考に関する面談のお願い（経済学部 山田）
+
+〇〇 教授
+
+いつも熱心なご指導をいただき、ありがとうございます。
+経済学部2年の山田太郎です。
+
+来年度のゼミ選考にあたり、先生の研究テーマ「〇〇」について
+詳しく伺いたく、面談のお時間をいただけないでしょうか。
+
+お忙しいところ恐縮ですが、もしよろしければ、
+下記日程のうち、先生のご都合の良いお時間はございますか。
+
+・4月15日（水） 13:00 〜 16:00
+・4月17日（金） 15:00 以降
+・4月20日（月） 終日
+
+上記で不都合がございましたら、改めて調整いたします。
+お手数をおかけしますが、ご検討をお願い申し上げます。
+
+--------------------------------------------------
+経済学部2年　山田 太郎（学籍番号：123456）
+Email: yamada@example.ac.jp
+--------------------------------------------------
+          </div>
+          <p style="font-size: 12px; color: #64748b; margin-top: 10px; text-align: right;">※候補日は複数提示し、相手が選ぶだけで済むように配慮します。</p>
+        </div>
+      </div>
+    </section>
+</div>
+
+</body>
+</html>
